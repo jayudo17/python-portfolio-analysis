@@ -180,6 +180,12 @@ def analyze_portfolio(prices: pd.DataFrame, units_input, periods_per_year: int =
 def _style_workbook(xlsx_path: Path):
     wb = openpyxl.load_workbook(xlsx_path)
 
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.data_type == "f":
+                    cell.data_type = "s"
+
     pct_metrics = {
         "Mean Monthly Return",
         "Annualised Return (CAGR)",
